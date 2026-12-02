@@ -1,0 +1,32 @@
+services:
+  pipecat:
+    image: ghcr.io/gitlogos/pipecat-docker:latest
+    container_name: pipecat-voice
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PIPECAT_HOST: "0.0.0.0"
+      PIPECAT_PORT: "7860"
+
+      # OpenAI-compatible STT (e.g. whisper.cpp)
+      STT_BASE_URL: "http://192.168.8.236:11242/v1"
+      STT_API_KEY: "not-needed"
+      STT_MODEL: "whisper-1"
+      STT_LANGUAGE: "it"
+
+      # OpenAI-compatible LLM (e.g. llama.cpp, Ollama, vLLM, OpenAI)
+      LLM_BASE_URL: "http://192.168.8.236:11434/v1"
+      LLM_API_KEY: "not-needed"
+      LLM_MODEL: "your-llm-model"
+      LLM_SYSTEM_PROMPT: "Sei un assistente vocale utile e conciso. Rispondi in italiano senza markdown né emoji."
+
+      # OpenAI-compatible TTS (e.g. audio.cpp)
+      TTS_BASE_URL: "http://192.168.8.236:11343/v1"
+      TTS_API_KEY: "not-needed"
+      TTS_MODEL: "zonos3"
+      TTS_VOICE: "italian2"
+      TTS_RESPONSE_FORMAT: "wav"
+      TTS_EXTRA_BODY: '{"options":{"language":"it"}}'
+
+      # Optional: trigger an initial greeting when a client connects
+      # BOT_GREETING: "Saluta brevemente l'utente."
